@@ -17,7 +17,7 @@ typedef struct w {
   struct w *np;
 } wl;
 
-bool_t xdr_wl();
+bool_t xdr_wl(XDR *xdrp, wl *wp);
 
 int
 main (int argc, char *argv[]) {
@@ -58,3 +58,11 @@ xdr_wl (XDR *xdrp, wl *wp) {
     return (FALSE);
   return (TRUE);
 }
+
+/*
+Para compilar
+
+gcc -Wall -Wextra file-decode-lista-STR.c -o decode \
+    $(pkg-config --cflags --libs libtirpc)
+
+*/

@@ -19,7 +19,7 @@ typedef struct w {     // estructura de cada nodo de la lista
   struct w *np;
 } wl;
 
-bool_t xdr_wl();
+bool_t xdr_wl(XDR *xdrp, wl *wp);
 
 int
 main (int argc, char *argv[]) {
@@ -60,8 +60,8 @@ main (int argc, char *argv[]) {
 // Desplegar la lista encadenada
   wp1 = wp;
   while (wp1 != NULL) {
-    pi = &(wp1->i);
-    pf = &(wp1->f);
+    pi = (unsigned char *)&(wp1->i);
+    pf = (unsigned char *)&(wp1->f);
     printf ("%d, %x, %f\n", wp1->i, wp1->c, wp1->f);
 // Desplegar el int y el float de cada nodo 
     printf ("i: %u %u %u %u\n", pi[0], pi[1], pi[2], pi[3]);
@@ -90,3 +90,11 @@ xdr_wl (XDR *xdrp, wl *wp) {
     return (FALSE);
   return (TRUE);
 }
+
+/*
+Para compilar:
+
+gcc file-encode-lista-STR.c -o encode \
+    $(pkg-config --cflags --libs libtirpc)
+
+*/
