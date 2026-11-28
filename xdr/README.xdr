@@ -1,0 +1,19 @@
+Las estructuras de datos dinámicas (listas encadenadas, colas, pilas, arboles, etc.) 
+deben ser serializadas antes de ser almacenadas en un archivo o transmitidas por la red. 
+En el destino, dichas estructuras de datos dinámicas deben ser deserializadas.
+
+Los siguientes programas utilizan streams:
+
+tcp-encode-arbol-STR.c - cliente TCP, codifica y serializa, utilizando un STREAM TCP, un árbol binario y lo envía al servidor
+
+tcp-decode-arbol-STR.c - servidor TCP, recibe un érbol binario codificado y serializado con un stream XDR del cliente, lo reconstruye
+
+file-encode-lista-STR.c - codifica y serializa, utilizando un STREAM FILE, una lista encadenada y la almacena en un archivo
+
+file-decode-lista-STR.c - lee un archivo que contiene una lista encadenada codificada y serializada con XDR y la reconstruye
+
+DESEMPAQUTAR:
+        tar xvfz xdr.tgz
+
+COMPILAR:
+        make -f Makefile.xdr

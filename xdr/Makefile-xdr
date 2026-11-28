@@ -1,0 +1,23 @@
+
+all: file-decode-arbol-STR  file-encode-arbol-STR file-decode-lista-STR  file-encode-lista-STR tcp-decode-arbol-STR  tcp-encode-arbol-STR
+
+file-decode-arbol-STR:	file-decode-arbol-STR.c
+	cc -o file-decode-arbol-STR file-decode-arbol-STR.c
+
+file-encode-arbol-STR:	file-encode-arbol-STR.c
+	cc -o file-encode-arbol-STR file-encode-arbol-STR.c
+
+file-decode-lista-STR:	file-decode-lista-STR.c
+	cc -o file-decode-lista-STR  file-decode-lista-STR.c
+
+file-encode-lista-STR:	file-encode-lista-STR.c
+	cc -o file-encode-lista-STR  file-encode-lista-STR.c
+
+tcp-decode-arbol-STR:	tcp-decode-arbol-STR.c 
+	cc -o tcp-decode-arbol-STR  tcp-decode-arbol-STR.c passiveTCP.c passivesock.c errexit.c
+
+tcp-encode-arbol-STR:	tcp-encode-arbol-STR.c
+	cc -o tcp-encode-arbol-STR  tcp-encode-arbol-STR.c connectTCP.c connectsock.c errexit.c
+
+clean:
+	rm file-decode-arbol-STR  file-encode-arbol-STR file-decode-lista-STR  file-encode-lista-STR tcp-decode-arbol-STR  tcp-encode-arbol-STR
