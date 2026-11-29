@@ -20,8 +20,8 @@ typedef struct n {
   struct n *der;
 } nodo;
 
-bool_t  xdr_nodo();
-void	recorrer ();
+bool_t  xdr_nodo(XDR *xdrp, nodo *ap);
+void	recorrer (nodo *ap);
 
 int
 main (int argc, char *argv[]) {
@@ -106,3 +106,12 @@ recorrer (nodo *p) {
     recorrer (p->der);
   }
 }
+
+/*
+
+Compilar
+
+gcc -Wall -Wextra file-encode-arbol-STR.c -o encode-tree \
+    $(pkg-config --cflags --libs libtirpc)
+
+*/

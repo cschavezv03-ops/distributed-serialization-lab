@@ -42,7 +42,7 @@ main (int argc, char *argv[]) {
 
   wp = wlp;
   while (wp != NULL) {
-    printf ("%d, %x, %e\n", wp->i, wp->c, wp->f);
+    printf ("%d, %x, %f\n", wp->i, wp->c, wp->f);
     wp = wp->np;
   }
 
@@ -51,11 +51,9 @@ main (int argc, char *argv[]) {
 
 bool_t
 xdr_wl (XDR *xdrp, wl *wp) {
-  if (xdr_float (xdrp, &wp->f) == FALSE) return (FALSE);
-  //if (xdr_int (xdrp, &wp->i) == FALSE) return(FALSE);
-  if (xdr_char (xdrp, &wp->c) == FALSE) return(FALSE);
   if (xdr_int (xdrp, &wp->i) == FALSE) return(FALSE);
-  //if (xdr_float (xdrp, &wp->f) == FALSE) return (FALSE);
+  if (xdr_char (xdrp, &wp->c) == FALSE) return(FALSE);
+  if (xdr_float (xdrp, &wp->f) == FALSE) return (FALSE);
   if (!xdr_pointer (xdrp, (char **)&(wp->np), sizeof (wl), (xdrproc_t)xdr_wl))
     return (FALSE);
   return (TRUE);
