@@ -42,11 +42,15 @@ main (int argc, char *argv[]) {
 
 bool_t
 xdr_nodo (XDR *xdrp, nodo *p) {
+  printf("Izquierdo antes: %p\n", (void *)p->iz);
   if (!xdr_pointer (xdrp, (char **)&(p->iz), sizeof(nodo),(xdrproc_t)xdr_nodo))
     return (FALSE);
+  printf("Izquierdo despues: %p\n", (void *)p->iz);
   if (xdr_int (xdrp, &p->i) == FALSE) return(FALSE);
+  printf("Derecho antes: %p\n", (void *)p->der);
   if (!xdr_pointer (xdrp,(char **)&(p->der), sizeof(nodo),(xdrproc_t)xdr_nodo))
     return (FALSE);
+  printf("Derecho despues: %p\n", (void *)p->der);
   return (TRUE);
 }
 
