@@ -19,8 +19,8 @@ typedef struct n {
   struct n *der;
 } nodo;
 
-bool_t  xdr_nodo();
-void	recorrer ();
+bool_t  xdr_nodo(XDR *xdrp, nodo *ap);
+void	recorrer (nodo *ap);
 int     errexit(const char *format, ...);
 int     connectTCP(const char *host, const char *service);
 
@@ -88,8 +88,8 @@ main (int argc, char *argv[]) {
 // Filtro xdr que recorre el arbol recursivamente, codificando los nodos y
 // serializandolos
   xdr_nodo (xdrp, ap);
-  if (fclose (fp) != 0) perror ("FCLOSE");
   xdr_destroy (xdrp);
+  if (fclose (fp) != 0) perror ("FCLOSE");
   exit (0);
 }
 

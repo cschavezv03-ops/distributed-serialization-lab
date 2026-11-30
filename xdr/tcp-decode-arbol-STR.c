@@ -15,8 +15,8 @@ typedef struct n {
   struct n *der;
 } nodo;
 
-bool_t  xdr_nodo();
-void	recorrer ();
+bool_t  xdr_nodo(XDR *xdrp, nodo *p);
+void	recorrer (nodo *p);
 int     errexit(const char *format, ...);
 int     passiveTCP(const char *svc, int qlen);
 
@@ -25,7 +25,7 @@ int main (int argc, char *argv[]) {
   FILE *fp;
   int sd, ns;
   int qlen = 5;
-  int len;
+  socklen_t len;
   struct sockaddr sa;
   int pt;
   nodo *ap, *p;
@@ -35,8 +35,9 @@ int main (int argc, char *argv[]) {
   }
 
   pt = atoi (argv[1]);
-  sd = passiveTCP ("echo", qlen);
+  sd = passiveTCP (argv[1], qlen);
   if (sd < 0) errexit ("passiveTCP\n");
+  len = 0;
   ns = accept (sd, &sa, &len);
   fp = fdopen (ns, "r");
   ap = (nodo *)malloc (sizeof (nodo));
@@ -51,8 +52,8 @@ int main (int argc, char *argv[]) {
 
 printf ("ARBOL: \n");
   recorrer (ap);
-  if (fclose (fp) != 0) perror ("FCLOSE");
   xdr_destroy (xdrp);
+  if (fclose (fp) != 0) perror ("FCLOSE");
   exit (0);
 }
 

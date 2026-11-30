@@ -1,0 +1,25 @@
+#gcc compiler
+CC = gcc
+
+#executable name
+TARGET = cliente
+
+#compiler flags
+CFLAGS = -Wall -Wextra -I/usr/include/tirpc
+
+LDFLAGS = -ltirpc
+
+#source names
+SRC = tcp-encode-arbol-STR.c 
+SRC += connectTCP.c
+SRC += connectsock.c
+SRC += errexit.c
+
+.PHONY: all run clean
+
+all:
+	$(CC) $(CFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+run:
+	./$(TARGET) 127.0.0.1 5000
+clean:
+	rm -f $(TARGET)
